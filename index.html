@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Connectivity Health Monitor | Mirna Neves</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#191919;background:#fafafa}
+ main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+ h1{font-size:30px;margin:0 0 6px} h2{font-size:20px;margin:0 0 4px} h3{font-size:16px;margin:0 0 6px}
+ .sub,.note{color:#666666} .sub{font-size:16px;line-height:1.5;margin:0 0 24px} .note{font-size:13px;line-height:1.5;margin:8px 0 0}
+ .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+ .tile,.card{background:#fff;border:1px solid #e6e6e6;border-radius:10px}
+ .tile{padding:16px 18px} .tile .v{font-size:28px;font-weight:650} .tile .l{color:#666666;font-size:14px;margin-top:4px;line-height:1.35}
+ .card{padding:20px;margin-bottom:20px} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e6e6e6;vertical-align:top} th{color:#666666}
+ td{font-variant-numeric:tabular-nums}
+ .briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px}
+ .brief{border:1px solid #e6e6e6;border-radius:8px;padding:14px;font-size:14px;line-height:1.45}
+ .brief p{margin:4px 0} .brief ul{margin:6px 0 0;padding-left:18px;color:#666666;font-size:13px}
+ .sev{font-size:12px;border:1px solid #666666;border-radius:999px;padding:1px 8px;margin-left:6px;color:#666666;font-weight:500}
+ footer{color:#666666;font-size:13px} a{color:#257de0}
+</style></head><body><main>
+<h1>Supply Connectivity Health Monitor</h1>
+<p class="sub">A connectivity-operations view of short-term rental supply in Montréal and Toronto. Large multi-listing hosts
+are treated as supply "providers". Each feed is scored on ARI freshness, bookability, rate integrity, content coverage and
+compliance; issues are triaged by severity × revenue exposure and turned into escalation briefs.</p>
+
+<div class="tiles">
+ <div class="tile"><div class="v">32,767</div><div class="l">listings monitored (latest snapshots)</div></div>
+ <div class="tile"><div class="v">302</div><div class="l">providers with 10+ listings</div></div>
+ <div class="tile"><div class="v">14%</div><div class="l">of listings with a High or Medium issue</div></div>
+ <div class="tile"><div class="v">$30.6M</div><div class="l">value of affected open nights, next 90 days, at typical comparable rates</div></div>
+ <div class="tile"><div class="v">21</div><div class="l">“zombie” listings: open, never-changing calendar at an implausible rate</div></div>
+ <div class="tile"><div class="v">35</div><div class="l">provider degradation alerts (health down 10+ pts)</div></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h2>Where the revenue risk is</h2>
+  <p class="note">Typical rate of comparable listings × affected available nights, by issue type.</p><div style="height:340px; width:100%;">                            <div id="fd9f7db1-0238-43a3-985b-db3090b717ce" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("fd9f7db1-0238-43a3-985b-db3090b717ce")) {                    Plotly.newPlot(                        "fd9f7db1-0238-43a3-985b-db3090b717ce",                        [{"customdata":[[63,"High"],[219,"Medium"],[1790,"Medium"],[1245,"Low"],[2830,"High"],[5291,"Low"]],"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e (%{customdata[1]})\u003cbr\u003e$%{x:,.0f} exposure\u003cbr\u003e%{customdata[0]:,} listings\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","cornerradius":4},"orientation":"h","x":{"dtype":"f8","bdata":"5A6XWpOSKEGWk86zJQ9EQZKs4N9cgFNBWzlnaFVnYUHQW083Uwd1QWrN\u002f9Kd9oZB"},"y":["Rate outlier","Rate jump","Unbookable gaps","Missing content","Stale calendar","Missing licence (short-term)"],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.18,"x":0},"height":340,"showlegend":false,"bargap":0.35,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"Revenue exposure, next 90 days ($)"},"tickprefix":"$"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+ <div class="card"><h2>Montréal vs Toronto</h2>
+  <p class="note">Share of listings affected by each issue type.</p><div style="height:340px; width:100%;">                            <div id="03a7fced-b247-4d86-94fa-40f2cc68ca63" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("03a7fced-b247-4d86-94fa-40f2cc68ca63")) {                    Plotly.newPlot(                        "03a7fced-b247-4d86-94fa-40f2cc68ca63",                        [{"hovertemplate":"\u003cb\u003eMontréal\u003c\u002fb\u003e\u003cbr\u003e%{y}: %{x:.1f}% of listings\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","cornerradius":4},"name":"Montréal","orientation":"h","x":{"dtype":"f8","bdata":"GOlKwOYU2T9FozFKdsjoP4m6C5nNVRhA3wvbBtUyEEDya630oVQlQKwXFXFqeNs\u002f"},"y":["Rate outlier","Rate jump","Unbookable gaps","Missing content","Stale calendar","Missing licence (short-term)"],"type":"bar"},{"hovertemplate":"\u003cb\u003eToronto\u003c\u002fb\u003e\u003cbr\u003e%{y}: %{x:.1f}% of listings\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","cornerradius":4},"name":"Toronto","orientation":"h","x":{"dtype":"f8","bdata":"GIZhGIZhuD\u002fvhHOBqbzjPykB7pbcpBRAW\u002ftHpI1sDUCnaZqmaZoeQHKTEuBuyTdA"},"y":["Rate outlier","Rate jump","Unbookable gaps","Missing content","Stale calendar","Missing licence (short-term)"],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.18,"x":0},"height":340,"showlegend":true,"bargap":0.35,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"% of listings affected"},"ticksuffix":"%"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6"},"barmode":"group"},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+
+<div class="card"><h2>Provider prioritization</h2>
+ <p class="note">Top 15 providers by priority (severity-weighted exposure). Orange = feed health fell 10+ points since the
+ previous snapshot, the "catch degradation before it becomes a commercial problem" signal.</p><div style="height:460px; width:100%;">                            <div id="551f09d7-a54b-454e-ae6e-13afbc0d0ad0" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("551f09d7-a54b-454e-ae6e-13afbc0d0ad0")) {                    Plotly.newPlot(                        "551f09d7-a54b-454e-ae6e-13afbc0d0ad0",                        [{"customdata":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAoQLETO7ETO1NAAAAAAAAAOkChoKCgoKBSQAAAAAAAgElAbtu2bds2R0AAAAAAAAA8QFsRNJzUfVNAAAAAAACATUCxEzuxEztTQAAAAAAAADpAq6qqqqqqUEAAAAAAAABCQPC9995771VAAAAAAABgY0AAAAAAAABZQAAAAAAAADJAp6wpa8qaMkAAAAAAAIBFQKmc3cKvxlNAAAAAAADAUEA=","shape":"11, 2"},"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eExposure $%{x:,.0f}\u003cbr\u003eHealth %{customdata[0]:.0f}%\u003cbr\u003e%{customdata[1]} listings\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","cornerradius":4},"name":"Stable","orientation":"h","x":{"dtype":"f8","bdata":"r0fhepQZ\u002f0DyYLFOcJDmQEAzOt0Ko99A61G4HvU7AkEAAAAAgNnxQNmH1SniBvtAPJDa1bgfCEG4HoXr+V3pQAAAAAAAAAAALvUYM3F1EUE8eEQhxNb9QA=="},"y":["Provider P219 · Toronto","Provider P60 · Toronto","Provider S · Toronto","Provider P53 · Toronto","Provider P · Toronto","Provider P59 · Toronto","Provider P35 · Toronto","Provider B · Toronto","Provider P125 · Montréal","Provider P27 · Montréal","Provider L · Toronto"],"type":"bar"},{"customdata":{"dtype":"f8","bdata":"t23btm3bUUAAAAAAAAA1QAAAAAAAAAAAAAAAAAAAN0Cc3vSmN71FQAAAAAAAADdAeDkFL6fgQkAAAAAAAIBYQA==","shape":"4, 2"},"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eExposure $%{x:,.0f}\u003cbr\u003eHealth %{customdata[0]:.0f}%\u003cbr\u003e%{customdata[1]} listings\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","cornerradius":4},"name":"Degradation alert (health down 10+ pts)","orientation":"h","x":{"dtype":"f8","bdata":"z5NvmQWpA0GYfW6tbEoFQTiKnhGmbghBeDf6CtqgEEE="},"y":["Provider P93 · Montréal","Provider P80 · Montréal","Provider P83 · Montréal","Provider E · Montréal"],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":10,"r":20,"t":10,"b":40},"font":{"family":"system-ui, -apple-system, Segoe UI, sans-serif","size":13,"color":"#191919"},"hoverlabel":{"font":{"size":13},"bgcolor":"white"},"legend":{"orientation":"h","y":-0.18,"x":0},"height":460,"showlegend":true,"bargap":0.35,"xaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","title":{"font":{"color":"#666666"},"text":"High\u002fMedium-severity exposure ($)"},"tickprefix":"$"},"yaxis":{"tickfont":{"color":"#666666"},"gridcolor":"#e6e6e6","zeroline":false,"linecolor":"#e6e6e6","categoryorder":"array","categoryarray":["Provider P219 · Toronto","Provider P60 · Toronto","Provider S · Toronto","Provider P53 · Toronto","Provider P93 · Montréal","Provider P80 · Montréal","Provider P · Toronto","Provider P59 · Toronto","Provider P83 · Montréal","Provider P35 · Toronto","Provider B · Toronto","Provider P125 · Montréal","Provider E · Montréal","Provider P27 · Montréal","Provider L · Toronto"]}},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+
+<div class="card"><h2>Escalation briefs (auto-generated)</h2>
+ <p class="note">The three highest-priority providers, written the way a partner escalation would be: severity, impact,
+ issue mix, a specific ask and reproduction evidence.</p>
+ <div class="briefs"><div class="brief"><h3>Provider L · Toronto
+      <span class="sev">Medium</span></h3>
+      <p><b>67</b> listings · feed health <b>79%</b> (+5 pts vs previous snapshot) ·
+      exposure <b>$122,220</b></p>
+      <p><b>Issue mix:</b> Stale calendar (13), Unbookable gaps (2), Rate jump (1)</p>
+      <p><b>Ask:</b> confirm the availability sync is running and push a full ARI refresh; reply with root cause and ETA.</p>
+      <ul><li>Stale calendar · listing …6076 · No availability change on 271 dates covered by both snapshots</li><li>Stale calendar · listing …5113 · No availability change on 273 dates covered by both snapshots</li><li>Stale calendar · listing …5447 · No availability change on 271 dates covered by both snapshots</li><li>Stale calendar · listing …4136 · No availability change on 271 dates covered by both snapshots</li><li>Rate jump · listing …4136 · Rate changed 5.0x vs previous snapshot</li></ul>
+    </div><div class="brief"><h3>Provider P27 · Montréal
+      <span class="sev">High</span></h3>
+      <p><b>43</b> listings · feed health <b>19%</b> (+14 pts vs previous snapshot) ·
+      exposure <b>$286,044</b></p>
+      <p><b>Issue mix:</b> Stale calendar (35), Rate outlier (1)</p>
+      <p><b>Ask:</b> confirm the availability sync is running and push a full ARI refresh; reply with root cause and ETA.</p>
+      <ul><li>Stale calendar · listing …5369 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …2891 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …3336 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …5466 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …0208 · No availability change on 274 dates covered by both snapshots</li></ul>
+    </div><div class="brief"><h3>Provider E · Montréal
+      <span class="sev">High</span></h3>
+      <p><b>98</b> listings · feed health <b>38%</b> (-30 pts vs previous snapshot) ·
+      exposure <b>$272,439</b></p>
+      <p><b>Issue mix:</b> Stale calendar (55), Unbookable gaps (6)</p>
+      <p><b>Ask:</b> confirm the availability sync is running and push a full ARI refresh; reply with root cause and ETA.</p>
+      <ul><li>Stale calendar · listing …4428 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …9085 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …6175 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …9850 · No availability change on 274 dates covered by both snapshots</li><li>Stale calendar · listing …0198 · No availability change on 274 dates covered by both snapshots</li></ul>
+    </div></div></div>
+
+<div class="card"><h2>Triage queue</h2>
+ <p class="note">Top 25 High/Medium issues by priority. Listing IDs are truncated for privacy.</p>
+ <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Provider</th>
+      <th>City</th>
+      <th>Listing</th>
+      <th>Issues</th>
+      <th>Severity</th>
+      <th>Nights affected</th>
+      <th>Exposure ($)</th>
+      <th>Evidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…7595</td>
+      <td>Stale calendar + Rate outlier</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 273 dates covered by both snapshots | Nightly rate $7495 vs $495 typical for similar listings (4.1 robust SDs)</td>
+    </tr>
+    <tr>
+      <td>Provider P93</td>
+      <td>Montréal</td>
+      <td>…1156</td>
+      <td>Rate outlier</td>
+      <td>High</td>
+      <td>81</td>
+      <td>$81,000</td>
+      <td>Nightly rate $368 vs $1061 typical for similar listings (-4.2 robust SDs)</td>
+    </tr>
+    <tr>
+      <td>Provider P93</td>
+      <td>Montréal</td>
+      <td>…2445</td>
+      <td>Rate outlier</td>
+      <td>High</td>
+      <td>77</td>
+      <td>$77,000</td>
+      <td>Nightly rate $302 vs $1061 typical for similar listings (-5.0 robust SDs)</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…6208</td>
+      <td>Stale calendar + Rate jump</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots | Rate changed 5.2x vs previous snapshot</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…1261</td>
+      <td>Rate outlier + Rate jump</td>
+      <td>High</td>
+      <td>86</td>
+      <td>$42,556</td>
+      <td>Nightly rate $5357 vs $495 typical for similar listings (3.6 robust SDs) | Rate changed 10.5x vs previous snapshot</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Montréal</td>
+      <td>…0565</td>
+      <td>Stale calendar + Rate jump</td>
+      <td>High</td>
+      <td>90</td>
+      <td>$35,797</td>
+      <td>No availability change on 281 dates covered by both snapshots | Rate changed 10.2x vs previous snapshot</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Montréal</td>
+      <td>…9522</td>
+      <td>Stale calendar + Rate jump</td>
+      <td>High</td>
+      <td>90</td>
+      <td>$35,797</td>
+      <td>No availability change on 281 dates covered by both snapshots | Rate changed 12.4x vs previous snapshot</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…4290</td>
+      <td>Stale calendar + Rate jump</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$33,019</td>
+      <td>No availability change on 271 dates covered by both snapshots | Rate changed 11.1x vs previous snapshot</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…8620</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…7493</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…9209</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 273 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…5431</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…5215</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>88</td>
+      <td>$43,545</td>
+      <td>No availability change on 273 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…6966</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Provider P59</td>
+      <td>Toronto</td>
+      <td>…0820</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…3451</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…6541</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…0934</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…1159</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Provider P195</td>
+      <td>Toronto</td>
+      <td>…4070</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…1814</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…0758</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…0145</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…0207</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 272 dates covered by both snapshots</td>
+    </tr>
+    <tr>
+      <td>Independent hosts</td>
+      <td>Toronto</td>
+      <td>…9840</td>
+      <td>Stale calendar</td>
+      <td>High</td>
+      <td>87</td>
+      <td>$43,051</td>
+      <td>No availability change on 271 dates covered by both snapshots</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="card"><h2>Method &amp; limitations</h2><p class="note">
+<b>Data:</b> Inside Airbnb quarterly snapshots (Montréal: 2025-12-22, 2026-03-16, 2026-06-15, 2026-09-15; Toronto: 2025-12-12, 2026-03-19, 2026-06-15, 2026-09-15), listings and 365-day calendars, CC BY 4.0.
+<b>Rules:</b> <i>Stale calendar</i> = no availability change across 60+ dates covered by consecutive snapshots while nights
+remain open. <i>Rate outlier</i> = robust z ≥ 4 vs listings with the same room type and bedrooms, or under $15 / over $5,000.
+<i>Rate jump</i> = 5× change between snapshots. <i>Unbookable gaps</i> = 20%+ of open nights in runs shorter than the minimum
+stay. <i>Missing licence</i> applies only to minimum stays under 30 nights and is treated as a compliance note (Low), not a
+connectivity defect. <i>Exposure</i> values affected nights at the median rate of comparable listings, so a mispriced listing is
+not valued at its own suspect price. <i>Health</i> = share of a provider's listings with no High/Medium issue.
+<b>Limitations:</b> Inside Airbnb data is collected from Airbnb's public site, so some flags may reflect collection artifacts
+or deliberate host choices (e.g. long minimum stays under local short-term-rental rules) rather than true defects; this is a
+feed-health screen that prioritizes what to investigate, not a finding of fault. Hosts are anonymized.
+</p></div>
+<footer>Built by Mirna Neves · <a href="https://www.mirnaneves.com">mirnaneves.com</a> ·
+Data: <a href="https://insideairbnb.com">Inside Airbnb</a> (CC BY 4.0). Independent analysis, not affiliated with Airbnb.</footer>
+</main></body></html>
